@@ -1,56 +1,53 @@
-# Welcome to your Expo app 👋
+# Zach and Paul's Cool Kids Guide to Cooking: the app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native + Expo (SDK 58) app for the cookbook. **Be the kid who can cook.**
 
-## Get started
+All 300 recipes (Rookie, Pro, Legend, Grown-Ups' Kitchen), the 22 Kitchen School skills and the "Did you know?" facts ship inside the app, so it works offline.
 
-1. Install dependencies
+## What's in it
 
-   ```bash
-   npm install
-   ```
+| Screen | What it does |
+| --- | --- |
+| Home | Level card with progress to the next level, the three hero features, category stickers |
+| Random recipe | Spins only recipes at your level you haven't cooked. Filters: no heat, under 30 min, sweet, dinner, with my grown-up |
+| Recipes | Search all 300 by name or ingredient, filter by level and category |
+| Recipe | Stats, double it (½, ×2, ×4), steps, pro tip, Did you know, Grown-Up Corner or Kid's Job, allergy warning, lock for levels above yours |
+| Cook-along | Full screen, one big step at a time, auto timers from the step text, screen stays awake, logs the cook |
+| Shopping list | Tick what you have; the rest goes to a grown-up. Shows "In the cart" when they check it off |
+| Send | Opens the phone's own Messages or Mail with the list filled in, only to contacts a grown-up added |
+| What's in the fridge | Tick ingredients, see what you can make now or with one thing missing |
+| My recipes | Write your own from #301, add a photo, ask a grown-up to share it to the family cookbook |
+| Kitchen School | All 22 skill pages |
+| Grown-ups | Behind a math gate and a 4-number PIN: family contacts, allergy filter (flag or hide), level sign-offs, recipe-share approvals, shopping mode, kid profile, clear data |
 
-2. Start the app
+## Kid safety
 
-   ```bash
-   npx expo start
-   ```
+- The list can only go to contacts a grown-up adds in the locked Grown-ups tab. The kid presses send in the phone's own app.
+- No accounts, no public profiles, no chat, no ads, no tracking. Everything is stored on the device (AsyncStorage).
+- Photo library only; the app never asks for the camera or microphone.
+- Copy says "your grown-up" and never assumes who that is.
+- Before launch: COPPA review (US), App Store Kids category rules, Google Play Families policy.
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start        # scan the QR code with Expo Go on a phone
+npx expo start --web  # or try it in a browser
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Checks: `npm run typecheck` and `npx expo lint`.
 
-### Other setup steps
+## Updating recipes
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Recipes come from the cookbook sources, not this repo. Rebuild the cookbook data with `tools/build_app.py`, then run `python3 scripts/import_book.py <path>/app/data.json`.
 
-## Learn more
+## Rules worth knowing
 
-To learn more about developing your project with Expo, look at the following resources:
+- Levels: a kid cooks `NEED_TO_LEVEL` recipes at their level (3 right now, in `src/lib/data.ts`) plus the graduation recipe (#090 Rookie, #180 Pro), then asks for sign-off. A grown-up approves in the Grown-ups tab.
+- Allergy flags are matched from ingredient text and can miss things. The app says so.
+- Recipes are not kitchen-tested yet.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Not built yet
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Family cookbook syncing across phones (needs a backend), push notifications when a grown-up checks off the list, voice "next" in cook-along, skill videos, shake to spin, patches shipping.
