@@ -15,7 +15,7 @@ export default function Checkbox({ checked, onChange, label, strike, badge }: { 
       <Text style={{ flex: 1, fontFamily: F.body, fontSize: 15, color: strike && checked ? C.mute : C.ink, textDecorationLine: strike && checked ? 'line-through' : 'none' }}>{label}</Text>
       {badge && (
         <View style={{ backgroundColor: C.green, borderRadius: 99, paddingHorizontal: 8, paddingVertical: 1 }}>
-          <Text style={{ color: C.white, fontFamily: F.bodyBold, fontSize: 12 }}>{badge}</Text>
+          <Text style={{ color: C.ink, fontFamily: F.bodyBold, fontSize: 12 }}>{badge}</Text>
         </View>
       )}
     </Pressable>

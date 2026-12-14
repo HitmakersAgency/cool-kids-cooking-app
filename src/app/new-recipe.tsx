@@ -56,10 +56,10 @@ export default function NewRecipe() {
       {field('Do it (one step per line)', 'd', { multiline: true })}
       {field('Pro tip', 'p', { maxLength: 140 })}
       <Text style={st.label}>Photo</Text>
-      {f.photo ? <Image source={{ uri: f.photo }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: 16, borderWidth: 2.5, borderColor: C.ink, marginBottom: 8 }} /> : null}
+      {f.photo ? <Image source={{ uri: f.photo }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: 16, borderWidth: 2.5, borderColor: C.ink, marginBottom: 8 }} accessibilityLabel="Your recipe photo" /> : null}
       <Btn kind="white" title={f.photo ? 'Change photo' : '+ Add a picture'} onPress={pick} />
       <T small mute style={{ marginTop: 10 }}>Your recipe stays private until you ask to share it and a grown-up says yes.</T>
-      {!!err && <T bold small style={{ color: C.tomato, marginTop: 8 }}>{err}</T>}
+      {!!err && <T bold small style={{ color: C.tomatoText, marginTop: 8 }}>{err}</T>}
       <Btn title="Save to my cookbook" style={{ marginTop: 12 }} onPress={save} />
     </Screen>
   );

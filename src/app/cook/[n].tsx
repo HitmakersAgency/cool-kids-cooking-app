@@ -92,7 +92,7 @@ export default function CookAlong() {
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}>
         {i === 0 ? (
           <>
-            <Text style={{ fontFamily: F.head, fontSize: 22, color: C.sunny }}>Get ready</Text>
+            <Text style={{ fontFamily: F.head, fontSize: 24, color: C.sunny }}>Get ready</Text>
             <Text style={big}>Wash your hands, apron on, and get everything out.</Text>
             {r.g.map((g, k) => (
               <Text key={k} style={{ fontFamily: F.body, fontSize: 18, color: C.white, marginBottom: 4 }}>• {g}</Text>
@@ -100,7 +100,7 @@ export default function CookAlong() {
           </>
         ) : i < last ? (
           <>
-            <Text style={{ fontFamily: F.head, fontSize: 22, color: C.sunny }}>Step {i} of {r.d.length}</Text>
+            <Text style={{ fontFamily: F.head, fontSize: 24, color: C.sunny }}>Step {i} of {r.d.length}</Text>
             <Text style={big} accessibilityLiveRegion="polite">{step}</Text>
             {secs > 0 && (
               <View style={{ backgroundColor: rang ? C.sunny : C.white, borderWidth: 3, borderColor: C.ink, borderRadius: 20, padding: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', ...shadow(3) }}>
