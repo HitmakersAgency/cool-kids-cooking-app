@@ -48,7 +48,7 @@ export default function Home() {
         </Row>
         {s.level < 2 && next ? (
           <>
-            <View style={{ height: 16, borderWidth: 2, borderColor: C.ink, borderRadius: 99, overflow: 'hidden', marginTop: 10, marginBottom: 6 }} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: NEED_TO_LEVEL + 1, now: steps }}>
+            <View style={{ height: 16, borderWidth: 2, borderColor: C.ink, borderRadius: 99, overflow: 'hidden', marginTop: 10, marginBottom: 6 }} accessibilityRole="progressbar" accessibilityLabel="Progress to the next level" accessibilityValue={{ min: 0, max: NEED_TO_LEVEL + 1, now: steps }}>
               <View style={{ width: `${(steps / (NEED_TO_LEVEL + 1)) * 100}%`, height: '100%', backgroundColor: C.tomato }} />
             </View>
             <T small mute>
@@ -83,7 +83,7 @@ export default function Home() {
       </Row>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
         {CATS.map((c) => (
-          <View key={c.name} style={{ opacity: catDone.has(c.name) ? 1 : 0.25 }} accessibilityLabel={`${c.name} sticker ${catDone.has(c.name) ? 'earned' : 'not yet'}`}>
+          <View key={c.name} style={{ opacity: catDone.has(c.name) ? 1 : 0.25 }} accessible accessibilityRole="image" accessibilityLabel={`${c.name} sticker ${catDone.has(c.name) ? 'earned' : 'not yet'}`}>
             <Sticker icon={c.icon} bg={c.col} size={50} />
           </View>
         ))}

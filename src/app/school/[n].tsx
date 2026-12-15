@@ -14,7 +14,7 @@ export default function Skill() {
       <View style={{ backgroundColor: C.sky, padding: 16, paddingTop: 4, borderBottomWidth: 3, borderBottomColor: C.ink }}>
         <Back label="Kitchen School" />
         <Row>
-          <Badge label={`S${String(s.n).padStart(2, '0')}`} bg={C.blue} />
+          <Badge label={`S${String(s.n).padStart(2, '0')}`} bg={C.blue} ink={C.white} />
           <View style={{ backgroundColor: C.white, borderWidth: 2, borderColor: C.ink, borderRadius: 99, paddingHorizontal: 12, paddingVertical: 3 }}>
             <Text style={{ fontFamily: F.bodyBold, fontSize: 13, color: C.ink }}>Need it by {s.need}</Text>
           </View>
@@ -27,7 +27,7 @@ export default function Skill() {
         <H2 style={{ marginTop: 16 }}>How to do it</H2>
         {s.steps.map((x, i) => (
           <View key={i} style={{ flexDirection: 'row', gap: 10, marginBottom: 8 }}>
-            <Text style={{ fontFamily: F.head, fontSize: 20, color: C.tomato, width: 24 }}>{i + 1}</Text>
+            <Text style={{ fontFamily: F.head, fontSize: 20, color: C.tomatoText, width: 24 }}>{i + 1}</Text>
             <T style={{ flex: 1 }}>{x}</T>
           </View>
         ))}

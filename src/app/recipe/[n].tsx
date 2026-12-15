@@ -49,7 +49,7 @@ export default function RecipeScreen() {
         <View style={{ backgroundColor: bg, padding: 16, paddingTop: 4, borderBottomWidth: 3, borderBottomColor: C.ink }}>
           <Back color={ink} />
           <Row>
-            <Badge label={n} bg={r.mine ? C.tomato : bg} ink={r.mine ? C.white : ink} />
+            <Badge label={n} bg={r.mine ? C.tomato : bg} ink={r.mine ? C.ink : ink} />
             <Pill text={r.mine ? 'My recipe' : r.c} />
             {!r.mine && <Pill text={TIERS[r.ti].name} />}
           </Row>
@@ -106,7 +106,7 @@ export default function RecipeScreen() {
           <H2 style={{ marginTop: 18 }}>Do it</H2>
           {r.d.map((d, i) => (
             <View key={i} style={{ flexDirection: 'row', gap: 10, marginBottom: 8 }}>
-              <Text style={{ fontFamily: F.head, fontSize: 20, color: C.tomato, width: 24 }}>{i + 1}</Text>
+              <Text style={{ fontFamily: F.head, fontSize: 20, color: C.tomatoText, width: 24 }}>{i + 1}</Text>
               <T style={{ flex: 1 }}>{d}</T>
             </View>
           ))}
