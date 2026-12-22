@@ -32,4 +32,7 @@ export function timerSecs(step: string): number {
   return Math.round(Number(m[1]) * (u === 's' ? 1 : u === 'm' ? 60 : 3600));
 }
 
-export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
+export const clock = (s: number) => {
+  const left = Math.max(0, s);
+  return `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+};
