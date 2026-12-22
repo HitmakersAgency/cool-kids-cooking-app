@@ -49,7 +49,7 @@ export function Back({ label = 'Back', color = C.ink }: { label?: string; color?
 /* ---------- controls ---------- */
 type BtnKind = 'red' | 'blue' | 'white' | 'yellow';
 const BTN_BG: Record<BtnKind, string> = { red: C.tomato, blue: C.blue, white: C.white, yellow: C.sunny };
-const BTN_INK: Record<BtnKind, string> = { red: C.white, blue: C.white, white: C.ink, yellow: C.ink };
+const BTN_INK: Record<BtnKind, string> = { red: C.ink, blue: C.white, white: C.ink, yellow: C.ink };
 
 export function Btn({ title, kind = 'red', style, textStyle, ...p }: PressableProps & { title: string; kind?: BtnKind; style?: StyleProp<ViewStyle>; textStyle?: StyleProp<TextStyle> }) {
   return (
@@ -82,12 +82,12 @@ export function Chips({ children }: { children: ReactNode }) {
 export function Sticker({ icon, bg = C.white, size = 56 }: { icon: string; bg?: string; size?: number }) {
   return (
     <View style={[st.sticker, { width: size, height: size, backgroundColor: bg }]}>
-      <Image source={ICONS[icon] ?? ICONS.hat} style={{ width: size * 0.72, height: size * 0.72 }} contentFit="contain" />
+      <Image source={ICONS[icon] ?? ICONS.hat} style={{ width: size * 0.72, height: size * 0.72 }} contentFit="contain" accessibilityLabel="" accessible={false} />
     </View>
   );
 }
 
-export function Badge({ label, bg = C.tomato, ink = C.white, size = 52 }: { label: string | number; bg?: string; ink?: string; size?: number }) {
+export function Badge({ label, bg = C.tomato, ink = C.ink, size = 52 }: { label: string | number; bg?: string; ink?: string; size?: number }) {
   return (
     <View style={[st.badge, { width: size, height: size, backgroundColor: bg }]}>
       <Text style={{ fontFamily: F.head, color: ink, fontSize: size * 0.3 }}>{label}</Text>
@@ -101,7 +101,7 @@ export function Tag({ label, kind }: { label: string; kind?: 'al' | 'ok' }) {
   const bg = kind === 'al' ? C.tomato : kind === 'ok' ? C.green : 'transparent';
   return (
     <View style={[st.tag, { backgroundColor: bg, borderColor: kind ? bg : C.ink }]}>
-      <Text style={{ fontFamily: F.bodyBold, fontSize: 12, color: kind ? C.white : C.ink }}>{label}</Text>
+      <Text style={{ fontFamily: F.bodyBold, fontSize: 12, color: C.ink }}>{label}</Text>
     </View>
   );
 }

@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Switch, Text, TextInput, View } from 'react-native';
 
@@ -6,6 +7,14 @@ import { Btn, Card, Chip, H1, H2, Row, Screen, st, T } from '@/components/ui';
 import { Allergen, AL_NAME, NEED_TO_LEVEL, TIERS } from '@/lib/data';
 import { Contact, fresh, listItems, useStore } from '@/lib/store';
 import { C, F } from '@/theme';
+
+function A11yLink() {
+  return (
+    <Pressable onPress={() => router.push('/accessibility')} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center', marginTop: 8 }}>
+      <Text style={{ fontFamily: F.bodyBold, fontSize: 15, color: C.blue, textDecorationLine: 'underline' }}>Accessibility statement</Text>
+    </Pressable>
+  );
+}
 
 // Unlock lasts until the app is closed. Not stored on disk.
 let unlockedThisSession = false;
@@ -49,7 +58,7 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
         <Card>
           <Text style={st.label}>{label}</Text>
           <TextInput value={v} onChangeText={setV} onSubmitEditing={submit} keyboardType="number-pad" secureTextEntry={stage !== 'math'} maxLength={4} style={st.input} accessibilityLabel={label} autoFocus />
-          {!!msg && <T small bold style={{ color: C.tomato, marginTop: 6 }}>{msg}</T>}
+          {!!msg && <T small bold style={{ color: C.tomatoText, marginTop: 6 }}>{msg}</T>}
           <Btn kind="blue" title={stage === 'newpin' ? 'Save PIN' : 'Unlock'} style={{ marginTop: 12 }} onPress={submit} />
           {stage === 'pin' && (
             <Pressable onPress={() => { setStage('math'); setMsg(''); }} style={{ minHeight: 44, justifyContent: 'center', marginTop: 6 }}>
@@ -57,6 +66,7 @@ function Gate({ onUnlock }: { onUnlock: () => void }) {
             </Pressable>
           )}
         </Card>
+        <A11yLink />
       </View>
     </Screen>
   );
@@ -137,7 +147,7 @@ export default function Grownups() {
           </Row>
           <Text style={st.label}>{form.how === 'email' ? 'Email' : 'Phone number'}</Text>
           <TextInput value={form.addr} onChangeText={(addr) => setForm((f) => ({ ...f, addr }))} maxLength={80} keyboardType={form.how === 'email' ? 'email-address' : 'phone-pad'} autoCapitalize="none" style={st.input} />
-          {!!err && <T small bold style={{ color: C.tomato, marginTop: 6 }}>{err}</T>}
+          {!!err && <T small bold style={{ color: C.tomatoText, marginTop: 6 }}>{err}</T>}
           <Btn kind="blue" title="Add contact" style={{ marginTop: 12 }} onPress={addContact} />
         </Card>
 
@@ -184,6 +194,7 @@ export default function Grownups() {
         <Text style={{ fontFamily: F.body, fontSize: 13, color: C.mute, marginTop: 10 }}>
           Everything stays on this device. No accounts, no tracking, no ads.
         </Text>
+        <A11yLink />
       </View>
     </Screen>
   );
