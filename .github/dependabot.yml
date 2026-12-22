@@ -1,0 +1,14 @@
+# Dependabot (GitHub's free helper that watches the outside code we use).
+# It only speaks up about security problems: the 0 switches off routine version updates.
+# It needs one switch turned on in GitHub: Settings > Advanced Security > Dependabot security updates.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      security-fixes:
+        applies-to: security-updates
+        patterns: ["*"]

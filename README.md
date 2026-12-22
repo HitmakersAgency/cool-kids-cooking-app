@@ -36,7 +36,7 @@ npx expo start        # scan the QR code with Expo Go on a phone
 npx expo start --web  # or try it in a browser
 ```
 
-Checks: `npm run typecheck` and `npx expo lint`.
+Checks: `npm test` (recipe amounts, timers and allergy warnings), `npm run typecheck` and `npx expo lint`. GitHub runs all three by itself on every save to `main` and every pull request.
 
 ## Updating recipes
 
